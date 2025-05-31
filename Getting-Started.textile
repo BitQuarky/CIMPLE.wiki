@@ -1,0 +1,109 @@
+h3. what is CIMPLE?
+
+it's the Concatenative IMPerative LanguagE!
+
+An imperative language is pretty self explanatory,
+and you probably have experience in one. (python, c, etc)
+
+Concatenative languages are a bit more obscure.
+Typically in other languages you have constructs
+like variables and functions which store and 
+manipulate data respectively. Concatenative, 
+AKA stack-based languages use a singular
+stack for all storage. 
+
+lets visualize the stack with brackets, like a list:
+
+[]
+
+unlike a list, a stack can only have items
+removed and added from the top.
+
+Concatenative languages are conceptually really simple.
+There are no functions, classes, and in the case of CIMPLE,
+no data types!
+
+all things in a concatenative language are expressed through words.
+literally.
+
+notextile. #> 0 1 2 3
+
+[0 1 2 3]
+
+(lines starting with #> can be treated as input form the user)
+here, 1 2 and 3 are all words separated by spaces. numbers are special
+words that push their value to the stack (note adding is called 'pushing' 
+and removing is called 'popping' or 'dropping'). 0 was pushed first and
+is on the bottom of the stack. 3 was pushed last and is on the top.
+This 'reversal' of our inputs is a result of stacks being a LIFO 
+(Last-In First-Out) container. 
+
+notextile. #> +
+
+[0 1 5]
+
++ is a word that adds the top two numbers on the stack. (in this case, 2+3)
+there are predictably named words for each common math operation.
+but what if we want to access 1 again? there are several ways:
+
+notextile. #> drop
+
+[0 1]
+
+*or*
+
+notextile. #> swap
+
+[0 5 1]
+
+*or*
+
+notextile. #> rot
+
+[5 0 1]
+
+drop and swap should be self explanatory, rot rotates the top
+three items one time, towards the top. The result is that
+the top item is moved back two spaces.
+
+all these operations also have *xxx*n counter parts.
+
+notextile. #> 2 swapn
+
+[1 0 5]
+notextile. #> 3 1 rotn
+
+[5 1 0]
+notextile. #> 3 dropn
+
+[]
+
+(n -- ) swapn
+above is the definition for swapn. Even though
+CIMPLE doesn't use it, the (x.. -- y..) is handy syntax
+sugar from Factor, another much more developed stack-based
+language. on the left is what the word pops from the stack,
+and on the right is what it pushes to the stack.
+swapn swaps the top item with the item n items down.
+if n is greater than the size of the stack, the top item
+is effectively sent to the back of the stack.
+
+(x y -- ) rotn
+rotn rotates at most x items, y times. 3 1 rotn ~= rot
+
+(x _.. -- ) dropn
+dropn removes at most x items from the stack.
+
+for more in depth documentation, see the Language Reference,
+and when the standard library is completed, the Standard Library Reference.
+
+h3. Important
+
+CIMPLE is in a very early state. Right now, if you run without any arguments,
+it will do nothing, because it is reserved for the compiled mode, which isn't
+implemented yet. To run in the REPL mode, use at least the argument -i (interactive)
+-d (debug) is also recommended to print the stack after every word.
+
+In these examples, and in other stack languages, the stack is printed
+with the top on the right and the bottom on the left. In the REPL,
+The stack is printed in reverse.
