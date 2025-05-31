@@ -2,6 +2,6 @@
 
 ### Quick Reference 📖
 
- - 🚧 Getting Started 🚧
+ - 🚧 [Getting Started](https://github.com/BitQuarky/CIMPLE/wiki/Getting-Started) 🚧
  - 🚧 Language Reference 🚧
  - 🔜 Standard Library Reference
